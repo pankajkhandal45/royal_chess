@@ -1,0 +1,57 @@
+{
+  "name": "SHATRANJ — Play • Think • Win",
+  "short_name": "SHATRANJ",
+  "description": "A premium Indian traditional royal chess platform with real-time online multiplayer, Stockfish WASM AI, offline two-player mode, tournaments, and royal customization.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#190604",
+  "theme_color": "#190604",
+  "lang": "en",
+  "categories": ["games", "board", "strategy", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play vs Computer",
+      "short_name": "Computer",
+      "description": "Battle the Stockfish royal automaton offline or online",
+      "url": "/computer",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Two Player",
+      "short_name": "2 Player",
+      "description": "Local pass & play chess completely offline",
+      "url": "/two-player",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Play Online",
+      "short_name": "Online",
+      "description": "Challenge players in real-time online duels",
+      "url": "/online",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

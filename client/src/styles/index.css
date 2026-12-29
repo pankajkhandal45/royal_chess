@@ -1,0 +1,631 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    background-color: #190604;
+    color: #fff0d0;
+    font-family: 'Poppins', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-royal {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #190604;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ddaa43, #8c4b20);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .royal-mandala-bg {
+    background-color: #190604;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(122, 18, 18, 0.55) 0%, rgba(49, 9, 7, 0.8) 45%, #190604 85%),
+      radial-gradient(circle at 18% 82%, rgba(221, 170, 67, 0.1) 0%, transparent 45%),
+      radial-gradient(circle at 82% 82%, rgba(221, 170, 67, 0.1) 0%, transparent 45%);
+  }
+
+  .royal-panel {
+    background: linear-gradient(180deg, rgba(58, 12, 10, 0.92) 0%, rgba(25, 6, 4, 0.95) 100%);
+    border: 1.5px solid rgba(221, 170, 67, 0.65);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 217, 120, 0.25),
+      inset 0 0 28px rgba(122, 18, 18, 0.28);
+    position: relative;
+  }
+
+  .royal-panel-subtle {
+    background: linear-gradient(180deg, rgba(49, 9, 7, 0.88) 0%, rgba(25, 6, 4, 0.92) 100%);
+    border: 1px solid rgba(221, 170, 67, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 217, 120, 0.14);
+  }
+
+  .royal-btn-primary {
+    background: linear-gradient(180deg, #fce08b 0%, #e1aa3f 48%, #ad721a 100%);
+    color: #240904;
+    border: 1.5px solid #ffe7a6;
+    box-shadow:
+      0 6px 22px rgba(221, 170, 67, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      inset 0 -2px 4px rgba(105, 58, 6, 0.4);
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .royal-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+    box-shadow:
+      0 10px 30px rgba(255, 217, 120, 0.48),
+      inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    transform: translateY(-1px);
+  }
+
+  .royal-btn-primary:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .royal-btn-secondary {
+    background: linear-gradient(180deg, rgba(65, 16, 12, 0.94) 0%, rgba(36, 9, 6, 0.96) 100%);
+    color: #fff0d0;
+    border: 1.5px solid rgba(221, 170, 67, 0.72);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 217, 120, 0.2);
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .royal-btn-secondary:hover:not(:disabled) {
+    border-color: #ffd978;
+    background: linear-gradient(180deg, rgba(96, 22, 16, 0.96) 0%, rgba(48, 11, 7, 0.98) 100%);
+    box-shadow: 0 8px 24px rgba(221, 170, 67, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .royal-btn-secondary:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .royal-input {
+    background: rgba(20, 5, 3, 0.85);
+    border: 1px solid rgba(221, 170, 67, 0.48);
+    color: #fff0d0;
+    border-radius: 10px;
+    padding: 0.68rem 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .royal-input::placeholder {
+    color: rgba(244, 226, 183, 0.42);
+  }
+
+  .royal-input:focus {
+    border-color: #ffd978;
+    box-shadow: 0 0 0 3px rgba(221, 170, 67, 0.18);
+  }
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff2be 0%, #f1c158 45%, #c28326 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(221, 170, 67, 0.85) 50%, transparent 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-28px);
+    opacity: 0.85;
+  }
+}
+
+.ember {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.game-board-frame {
+  width: 100%;
+  max-width: min(100%, 560px);
+}
+
+@media (min-width: 1024px) {
+  .game-board-frame {
+    max-width: min(100%, calc(100dvh - 255px), 600px);
+  }
+}
+
+/* ========================================================================== */
+/* Royal Ivory Palace — Light Mode (Dark mode remains 100% untouched)         */
+/* Activated only when <html data-theme="light">                              */
+/* ========================================================================== */
+
+html[data-theme='light'],
+html[data-theme='light'] body,
+html[data-theme='light'] #root {
+  background-color: #fbf3e4;
+  color: #2b140c;
+  color-scheme: light;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #f2e4cc;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b88424, #7e5210);
+}
+
+html[data-theme='light'] .royal-mandala-bg {
+  background-color: #fbf3e4;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(196, 134, 48, 0.2) 0%, rgba(244, 224, 186, 0.55) 45%, #fbf3e4 85%),
+    radial-gradient(circle at 18% 82%, rgba(168, 46, 42, 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 82% 82%, rgba(196, 134, 48, 0.14) 0%, transparent 46%);
+}
+
+html[data-theme='light'] .royal-panel {
+  background: linear-gradient(180deg, rgba(255, 252, 245, 0.97) 0%, rgba(247, 235, 211, 0.97) 100%);
+  border: 1.5px solid rgba(168, 118, 32, 0.58);
+  box-shadow:
+    0 16px 40px rgba(84, 42, 16, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 24px rgba(212, 164, 76, 0.12);
+}
+
+html[data-theme='light'] .royal-panel-subtle {
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.95) 0%, rgba(245, 232, 206, 0.96) 100%);
+  border: 1px solid rgba(168, 118, 32, 0.44);
+  box-shadow:
+    0 10px 26px rgba(84, 42, 16, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Primary & Secondary Royal Buttons — explicit colors prevent blank flash on load */
+html[data-theme='light'] .royal-btn-primary {
+  background: linear-gradient(180deg, #fce08b 0%, #e1aa3f 48%, #b5771b 100%);
+  color: #240904 !important;
+  border-color: #9f6712;
+  box-shadow:
+    0 6px 18px rgba(154, 100, 22, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme='light'] .royal-btn-primary * {
+  color: #240904 !important;
+}
+
+html[data-theme='light'] .royal-btn-primary:disabled {
+  background: linear-gradient(180deg, #eadbc0 0%, #d8c29a 100%);
+  border-color: rgba(154, 100, 22, 0.45);
+  color: #5c3e1d !important;
+  opacity: 0.9;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+html[data-theme='light'] .royal-btn-primary:disabled * {
+  color: #5c3e1d !important;
+}
+
+html[data-theme='light'] .royal-btn-secondary {
+  background: linear-gradient(180deg, #fffdf8 0%, #f1e0c0 100%) !important;
+  color: #3d180e !important;
+  border: 1.5px solid rgba(166, 115, 28, 0.62) !important;
+  box-shadow:
+    0 5px 14px rgba(84, 42, 16, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme='light'] .royal-btn-secondary:hover:not(:disabled) {
+  border-color: #8c231c !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ebd1a2 100%) !important;
+  box-shadow: 0 8px 20px rgba(140, 35, 28, 0.16);
+}
+
+html[data-theme='light'] .royal-btn-secondary:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+/* Form inputs & selects */
+html[data-theme='light'] .royal-input {
+  background: #fffaf0;
+  border: 1px solid rgba(166, 115, 28, 0.58);
+  color: #2b140c;
+}
+
+html[data-theme='light'] .royal-input::placeholder {
+  color: rgba(84, 49, 34, 0.52);
+}
+
+html[data-theme='light'] .royal-input:focus {
+  border-color: #8c231c;
+  box-shadow: 0 0 0 3px rgba(166, 115, 28, 0.22);
+}
+
+html[data-theme='light'] select {
+  background-color: #fff6e6 !important;
+  color: #3d180e !important;
+  border-color: rgba(166, 115, 28, 0.62) !important;
+}
+
+html[data-theme='light'] .gold-text {
+  background: linear-gradient(180deg, #a66a10 0%, #7d251b 55%, #5c1610 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Header & bottom navigation bar */
+html[data-theme='light'] .royal-header {
+  background-color: rgba(253, 247, 236, 0.94) !important;
+  border-color: rgba(166, 115, 28, 0.38) !important;
+  box-shadow: 0 4px 18px rgba(84, 42, 16, 0.08);
+}
+
+html[data-theme='light'] .royal-bottom-nav {
+  background-color: rgba(253, 247, 236, 0.96) !important;
+  border-color: rgba(166, 115, 28, 0.42) !important;
+  box-shadow: 0 -4px 18px rgba(84, 42, 16, 0.08);
+}
+
+/* Atmospheric backdrop overlays softened into sunlit sandstone palace mist */
+html[data-theme='light'] .menu-hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 243, 228, 0.78) 0%,
+    rgba(251, 243, 228, 0.54) 45%,
+    rgba(247, 233, 206, 0.9) 100%
+  ) !important;
+}
+
+html[data-theme='light'] .menu-hero-backdrop img {
+  opacity: 0.42 !important;
+}
+
+html[data-theme='light'] .arena-backdrop-root {
+  background-color: #f6ead4 !important;
+}
+
+html[data-theme='light'] .arena-backdrop-root > img {
+  opacity: 0.45 !important;
+}
+
+html[data-theme='light'] .arena-backdrop-overlay {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(251, 243, 228, 0.58) 0%,
+    rgba(248, 236, 210, 0.78) 70%,
+    rgba(238, 218, 180, 0.92) 100%
+  ) !important;
+}
+
+html[data-theme='light'] .arena-mobile-bg {
+  background-color: #f6ead4 !important;
+}
+
+html[data-theme='light'] .arena-mobile-fade-top {
+  background: linear-gradient(180deg, transparent 0%, #f6ead4 100%) !important;
+}
+
+html[data-theme='light'] .arena-mobile-fade-bot {
+  background: linear-gradient(180deg, #f6ead4 0%, transparent 100%) !important;
+}
+
+html[data-theme='light'] .elephants-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(251, 243, 228, 0.42) 0%,
+    transparent 32%,
+    transparent 72%,
+    rgba(242, 226, 196, 0.65) 100%
+  ) !important;
+}
+
+/* Text color remapping across light ivory surfaces */
+html[data-theme='light'] [class*='text-[#FFF0D0]'] {
+  color: #2b140c;
+}
+
+html[data-theme='light'] [class*='text-[#FFD978]'] {
+  color: #7c2219;
+}
+
+html[data-theme='light'] [class*='text-[#F4E2B7]'] {
+  color: #4f2d1f;
+}
+
+html[data-theme='light'] [class*='text-[#DDAA43]'] {
+  color: #7a4c0b;
+}
+
+/* Warm parchment surface remapping for dark surface chips/rows/pills */
+html[data-theme='light'] [class*='bg-[#190604]'],
+html[data-theme='light'] [class*='bg-[#240904]'],
+html[data-theme='light'] [class*='bg-[#2b0907]'],
+html[data-theme='light'] [class*='bg-[#3a0d0a]'],
+html[data-theme='light'] [class*='bg-[#3a0f0c]'] {
+  background-color: rgba(246, 232, 206, 0.9);
+}
+
+html[data-theme='light'] [class*='bg-[#310907]'] {
+  background-color: rgba(239, 221, 189, 0.94);
+}
+
+/* Player color indicator dots keep true White vs Black piece colors */
+html[data-theme='light'] .piece-dot-w {
+  background-color: #fbf4e4 !important;
+  border-color: #8f5b10 !important;
+}
+
+html[data-theme='light'] .piece-dot-b {
+  background-color: #1c100d !important;
+  border-color: #c68a12 !important;
+}
+
+/* Jewel-toned royal maroon badges, icons, active clocks & pills stay bright & sharp */
+html[data-theme='light'] [class*='bg-[#590D0D]'] {
+  background-color: #741614 !important;
+  color: #ffe299 !important;
+  border-color: #c8942c !important;
+}
+
+html[data-theme='light'] [class*='bg-[#590D0D]'] *,
+html[data-theme='light'] [class*='bg-[#590D0D]'] svg {
+  color: #ffe299 !important;
+}
+
+html[data-theme='light'] [class*='hover:bg-[#7A1212]']:hover {
+  background-color: #8e1c19 !important;
+  color: #fff2c6 !important;
+}
+
+html[data-theme='light'] [class*='bg-[#7A1212]'],
+html[data-theme='light'] [class*='bg-[#3d1109]'] {
+  background-color: #6b1412 !important;
+  color: #ffe299 !important;
+}
+
+html[data-theme='light'] [class*='bg-[#7A1212]'] *,
+html[data-theme='light'] [class*='bg-[#3d1109]'] * {
+  color: #ffe299 !important;
+}
+
+/* Keep dark art canvases intact (Splash, Result Modal, Avatars) */
+html[data-theme='light'] [data-keep-dark='true'] [class*='text-[#FFD978]'] {
+  color: #ffd978 !important;
+}
+html[data-theme='light'] [data-keep-dark='true'] [class*='text-[#FFF0D0]'] {
+  color: #fff0d0 !important;
+}
+html[data-theme='light'] [data-keep-dark='true'] [class*='text-[#F4E2B7]'] {
+  color: #f4e2b7 !important;
+}
+html[data-theme='light'] [data-keep-dark='true'] [class*='text-[#DDAA43]'] {
+  color: #ddaa43 !important;
+}
+html[data-theme='light'] [data-keep-dark='true'][class*='bg-[#190604]'],
+html[data-theme='light'] [data-keep-dark='true'] [class*='bg-[#190604]'],
+html[data-theme='light'] [data-keep-dark='true'][class*='bg-[#310907]'],
+html[data-theme='light'] [data-keep-dark='true'] [class*='bg-[#310907]'] {
+  background-color: #190604 !important;
+}
+
+/* Warm champagne velvet showcase box for Chess Pieces inside Shop light cards */
+html[data-theme='light'] .shop-piece-stage {
+  background: linear-gradient(180deg, #efe0c4 0%, #d4b486 100%) !important;
+  border-color: rgba(154, 100, 22, 0.45) !important;
+  box-shadow: inset 0 2px 10px rgba(84, 42, 16, 0.12);
+}
+
+/* Selected gold-tinted pills (Difficulty cards, Time Control, Leaderboard row, Achievements) */
+html[data-theme='light'] [class*='bg-[#DDAA43]/22'],
+html[data-theme='light'] [class*='bg-[#DDAA43]/25'] {
+  background: linear-gradient(180deg, #fce5a2 0%, #ecc568 100%) !important;
+  border-color: #9e6510 !important;
+  color: #3d180e !important;
+  box-shadow: 0 4px 12px rgba(158, 101, 16, 0.22);
+}
+
+html[data-theme='light'] [class*='bg-[#DDAA43]/22'] *,
+html[data-theme='light'] [class*='bg-[#DDAA43]/25'] * {
+  color: #3d180e !important;
+}
+
+html[data-theme='light'] [class*='bg-[#DDAA43]/15'],
+html[data-theme='light'] [class*='bg-[#DDAA43]/12'] {
+  background-color: rgba(235, 198, 114, 0.28) !important;
+}
+
+/* Sign Out soft rose pill on Main Menu */
+html[data-theme='light'] [class*='bg-[#3a0b0b]'] {
+  background-color: #fde8e8 !important;
+  border-color: rgba(185, 28, 28, 0.45) !important;
+  color: #991b1b !important;
+}
+html[data-theme='light'] [class*='bg-[#3a0b0b]']:hover {
+  background-color: #fbd5d5 !important;
+  border-color: #b91c1c !important;
+}
+html[data-theme='light'] [class*='bg-[#3a0b0b]'] svg {
+  color: #991b1b !important;
+}
+
+/* Status pills & semantic colors on light surfaces */
+html[data-theme='light'] .text-emerald-300,
+html[data-theme='light'] .text-emerald-400 {
+  color: #0e6b4a;
+}
+
+html[data-theme='light'] [class*='bg-emerald-950/40'] {
+  background-color: #d9f2e6 !important;
+  border-color: rgba(14, 107, 74, 0.55) !important;
+  color: #0b5a3d !important;
+}
+
+html[data-theme='light'] [class*='bg-emerald-950/60'] {
+  background-color: #dff5ea !important;
+  border-color: rgba(14, 107, 74, 0.52) !important;
+  color: #0a583b !important;
+}
+
+html[data-theme='light'] .text-red-300,
+html[data-theme='light'] .text-red-400 {
+  color: #a82020;
+}
+
+html[data-theme='light'] [class*='bg-red-950/60'],
+html[data-theme='light'] [class*='bg-red-950/70'] {
+  background-color: #fde8e8 !important;
+  border-color: rgba(185, 28, 28, 0.45) !important;
+  color: #991b1b !important;
+}
+
+/* Low-time active clock stays intense & unmistakable */
+html[data-theme='light'] [class*='bg-red-950/90'] {
+  background-color: #991b1b !important;
+  border-color: #fecaca !important;
+  color: #fef2f2 !important;
+}
+html[data-theme='light'] [class*='bg-red-950/90'] * {
+  color: #fef2f2 !important;
+}
+
+html[data-theme='light'] .text-sky-300 {
+  color: #165e8a;
+}
+
+/* Crisp rarity chips on light Shop cards */
+html[data-theme='light'] [class*='bg-amber-950/50'] {
+  background-color: #f6e7c8 !important;
+  border-color: #b58432 !important;
+  color: #6b4308 !important;
+}
+html[data-theme='light'] [class*='bg-amber-950/70'] {
+  background-color: #f5dfb0 !important;
+  border-color: #9e6a14 !important;
+  color: #5a3405 !important;
+}
+html[data-theme='light'] [class*='bg-sky-950/50'] {
+  background-color: #dceef8 !important;
+  border-color: #2f7fae !important;
+  color: #134e73 !important;
+}
+html[data-theme='light'] [class*='bg-purple-950/50'] {
+  background-color: #ede1f7 !important;
+  border-color: #7c49a8 !important;
+  color: #4c2173 !important;
+}
+html[data-theme='light'] [class*='bg-rose-950/70'] {
+  background-color: #f8dde2 !important;
+  border-color: #b33b55 !important;
+  color: #78192f !important;
+}
+
+/* Royal Toast notification in light mode */
+html[data-theme='light'] .royal-toast {
+  background: rgba(255, 250, 240, 0.97) !important;
+  border-color: #a6731c !important;
+  color: #5c1a14 !important;
+  box-shadow: 0 12px 30px rgba(84, 42, 16, 0.22);
+}
+
+html[data-theme='light'] .royal-toast-error {
+  background: rgba(254, 232, 232, 0.98) !important;
+  border-color: #dc2626 !important;
+  color: #991b1b !important;
+}
+
+/* Crisp hero tagline contrast over palace sunset in light mode */
+html[data-theme='light'] main p.tracking-\[0\.38em\] {
+  color: #3d180e;
+  text-shadow: 0 1px 10px rgba(251, 243, 228, 0.95);
+}
+
+/* Table headers in Leaderboard & Admin stay warm antique parchment */
+html[data-theme='light'] thead[class*='bg-[#310907]'] {
+  background-color: #ecd8b4;
+  color: #5c1a14;
+}
+
+/* Move history & leaderboard row hover */
+html[data-theme='light'] [class*='hover:bg-[#3a0d0a]']:hover,
+html[data-theme='light'] [class*='hover:bg-[#3a0f0c]']:hover {
+  background-color: rgba(230, 206, 164, 0.85);
+}
+
+/* Keep the Settings ToggleSwitch OFF knob & active switch crisp */
+html[data-theme='light'] button[aria-pressed='false'][class*='bg-[#190604]'] {
+  background-color: #e2cfa9 !important;
+  border-color: #b58432 !important;
+}
+
+/* Keep subtle borders crisp in light mode */
+html[data-theme='light'] [class*='border-[#DDAA43]'] {
+  border-color: rgba(166, 115, 28, 0.48);
+}
+
+html[data-theme='light'] [class*='border-[#FFD978]'] {
+  border-color: rgba(154, 100, 22, 0.78);
+}
+
+/* Readable muted text inside light panels */
+html[data-theme='light'] .royal-panel [class*='text-[#F4E2B7]'],
+html[data-theme='light'] .royal-panel-subtle [class*='text-[#F4E2B7]'] {
+  color: #543122;
+}
+
+/* Keep the Royal Army Black selector chip sharp */
+html[data-theme='light'] [class*='bg-[#310907]'].shadow-gold {
+  background-color: #3d120c !important;
+  border-color: #b88424 !important;
+  color: #ffd978 !important;
+}
+
+/* Selected Ivory White Army button sharp & unmistakable */
+html[data-theme='light'] button[class*='bg-[#F4E2B7]'] {
+  background: linear-gradient(180deg, #fce5a2 0%, #ecc568 100%) !important;
+  border-color: #9e6510 !important;
+  color: #2b140c !important;
+}

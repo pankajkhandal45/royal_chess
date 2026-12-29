@@ -1,0 +1,14 @@
+{
+  "name": "shatranj-royal-chess",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SHATRANJ — Play • Think • Win | Premium Indian Traditional Royal Chess Gaming Platform",
+  "scripts": {
+    "dev:server": "pnpm --dir server dev",
+    "dev:client": "pnpm --dir client dev",
+    "build:server": "pnpm --dir server build",
+    "build:client": "pnpm --dir client build",
+    "build": "pnpm build:server && pnpm build:client",
+    "seed": "pnpm --dir server seed"
+  }
+}
